@@ -1,0 +1,1 @@
+Branch silmek, commitleri silmek demek değildir. Branch sadece bir etikettir. git reflog ile o dalın son commit kimliğini bul, sonra git branch komutuyla aynı isimde yeni bir dal oluşturup o commite bağla. Dal geri geldi.

@@ -1,0 +1,1 @@
+Rebase hâlâ sürüyorsa git rebase abort ile tamamen başladığın noktaya dönersin. Rebase bitti ama sonuç berbatsa, ORIG HEAD ya da reflog sana rebase öncesi commiti gösterir; reset hard ile oraya dön. Rebase'i sadece kendi, push edilmemiş dalında kullan.

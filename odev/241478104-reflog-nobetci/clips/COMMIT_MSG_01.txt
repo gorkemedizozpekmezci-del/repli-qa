@@ -1,0 +1,1 @@
+Son commitin mesajını düzeltmek kolay: git commit amend yaz ve yeni mesajı ver. Ama dikkat, amend commit kimliğini değiştirir. Commit zaten push edildiyse ve başkaları kullanıyorsa, geçmişi yeniden yazmak yerine öyle bırakmak daha güvenlidir.

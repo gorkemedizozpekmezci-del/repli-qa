@@ -1,0 +1,1 @@
+Commiti yanlış dala attıysan ve henüz push etmediysen: önce bulunduğun yerde yeni bir dal oluştur, commit orada kalsın. Sonra eski daldan son commiti reset ile kaldır ve yeni dala geç. Doğru dal zaten varsa cherry pick de işini görür.

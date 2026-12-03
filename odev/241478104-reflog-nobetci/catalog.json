@@ -1,0 +1,189 @@
+{
+  "domain": "Reflog Nöbetçi",
+  "version": "1.0.0",
+  "loop_clip": "LOOP_01",
+  "fallback_clip": "FALLBACK_01",
+  "clarify_clip": "NETLESTIR_01",
+  "clips": [
+    {
+      "id": "RESET_HARD_01",
+      "title": "reset --hard sonrası kayıp commitler",
+      "category": "kurtarma",
+      "command": "git reflog\ngit reset --hard HEAD@{1}",
+      "keywords": {"reset --hard": 4, "reset hard": 4, "hard reset": 4, "reflog": 3, "commitlerim gitti": 3, "commitlerim kayboldu": 3, "commit kayboldu": 2, "commitim gitti": 3, "sildim commit": 2},
+      "examples": ["git reset --hard attım commitlerim gitti", "hard reset sonrası kaybolan commiti nasıl geri getiririm", "reflog ile commit kurtarma"],
+      "transcript": "Sakin ol, commitlerin büyük ihtimalle hâlâ orada. Önce git reflog yaz; HEAD'in son hareketlerini görürsün. Reset'ten önceki satırı bul ve git reset hard ile o noktaya geri dön. Tek uyarı: hiç commit edilmemiş değişiklikleri reflog kurtaramaz."
+    },
+    {
+      "id": "DELETED_BRANCH_01",
+      "title": "Silinen branch'i geri getirme",
+      "category": "kurtarma",
+      "command": "git reflog\ngit branch ozellik <commit-sha>",
+      "keywords": {"branch sildim": 4, "branchi sildim": 4, "dali sildim": 4, "branch -d": 3, "branch -D": 3, "silinen branch": 4, "silinen dal": 4, "branch silindi": 4, "dal silindi": 4},
+      "examples": ["yanlışlıkla branch sildim geri gelir mi", "git branch -D ile dalı sildim", "silinen dalı kurtarma"],
+      "transcript": "Branch silmek, commitleri silmek demek değildir. Branch sadece bir etikettir. git reflog ile o dalın son commit kimliğini bul, sonra git branch komutuyla aynı isimde yeni bir dal oluşturup o commite bağla. Dal geri geldi."
+    },
+    {
+      "id": "DETACHED_HEAD_01",
+      "title": "Detached HEAD durumunda yapılan commitler",
+      "category": "kurtarma",
+      "command": "git switch -c kurtarilan-is",
+      "keywords": {"detached head": 5, "detached": 4, "head detached": 5, "kopuk head": 4, "head kopuk": 4, "bagimsiz head": 3},
+      "examples": ["detached HEAD diyor ne yapmalıyım", "detached head durumunda commit attım kaybolur mu", "HEAD detached at uyarısı"],
+      "transcript": "Detached HEAD, herhangi bir dalda olmadığın anlamına gelir. Burada attığın commitler başka bir dala geçince sahipsiz kalır. Hemen git switch eksi c ile yeni bir dal oluştur; commitlerin artık o dalda güvende."
+    },
+    {
+      "id": "STASH_LOST_01",
+      "title": "Kaybolan stash'i bulma",
+      "category": "kurtarma",
+      "command": "git stash list\ngit fsck --unreachable | grep commit",
+      "keywords": {"stash": 4, "stash pop": 4, "stash drop": 4, "stash kayboldu": 5, "stashim": 4, "zulaladigim": 2},
+      "examples": ["stash pop yaptım değişiklikler kayboldu", "yanlışlıkla stash drop ettim", "stash listesinde göremiyorum"],
+      "transcript": "Önce git stash list ile hâlâ orada olup olmadığına bak. Yanlışlıkla drop ettiysen, git fsck ile erişilemeyen commitleri listele; stash aslında bir committir. Bulduğun kimliği git stash apply ile geri uygula."
+    },
+    {
+      "id": "COMMIT_MSG_01",
+      "title": "Son commit mesajını düzeltme",
+      "category": "commit-duzeltme",
+      "command": "git commit --amend -m \"dogru mesaj\"",
+      "keywords": {"commit mesaj": 4, "mesaji yanlis": 4, "mesajini degistir": 4, "mesaji degistir": 4, "amend": 4, "commit mesajinda": 4, "yazim hatasi yaptim commit": 3, "typo": 2},
+      "examples": ["commit mesajını yanlış yazdım", "son commitin mesajını değiştirmek istiyorum", "commit mesajında yazım hatası var"],
+      "transcript": "Son commitin mesajını düzeltmek kolay: git commit amend yaz ve yeni mesajı ver. Ama dikkat, amend commit kimliğini değiştirir. Commit zaten push edildiyse ve başkaları kullanıyorsa, geçmişi yeniden yazmak yerine öyle bırakmak daha güvenlidir."
+    },
+    {
+      "id": "WRONG_BRANCH_01",
+      "title": "Yanlış dala atılan commit",
+      "category": "commit-duzeltme",
+      "command": "git branch dogru-dal\ngit reset --hard HEAD~1\ngit switch dogru-dal",
+      "keywords": {"yanlis branch": 4, "yanlis dal": 4, "yanlis brancha": 4, "yanlis dala": 4, "maine commit": 3, "main'e commit": 3, "masterda commit": 3, "baska dala tasi": 4, "cherry-pick": 3, "cherry pick": 3},
+      "examples": ["yanlış dala commit attım", "main yerine feature dalında olmam gerekiyordu", "commiti başka dala taşımak istiyorum"],
+      "transcript": "Commiti yanlış dala attıysan ve henüz push etmediysen: önce bulunduğun yerde yeni bir dal oluştur, commit orada kalsın. Sonra eski daldan son commiti reset ile kaldır ve yeni dala geç. Doğru dal zaten varsa cherry pick de işini görür."
+    },
+    {
+      "id": "UNDO_LOCAL_01",
+      "title": "Push edilmemiş son commiti geri alma",
+      "category": "commit-duzeltme",
+      "command": "git reset --soft HEAD~1",
+      "keywords": {"son commiti geri al": 5, "son commiti sil": 4, "commiti geri al": 3, "reset --soft": 5, "soft reset": 5, "push etmedim": 3, "henuz push etmedim": 4, "commiti iptal": 3},
+      "examples": ["son commiti geri almak istiyorum ama push etmedim", "commiti iptal edip değişiklikleri korumak", "git reset --soft ne yapar"],
+      "transcript": "Son commit henüz sadece senin bilgisayarındaysa, git reset soft HEAD tilde bir yaz. Commit geri alınır ama değişikliklerin silinmez, hazırlık alanında seni bekler. Düzelt, sonra yeniden commit et."
+    },
+    {
+      "id": "REVERT_PUSHED_01",
+      "title": "Push edilmiş hatalı commiti geri alma",
+      "category": "paylasilan-gecmis",
+      "command": "git revert <commit-sha>\ngit push",
+      "keywords": {"revert": 5, "push ettim geri al": 5, "pushladim geri": 4, "push ettikten sonra geri": 5, "push edilmis commit": 4, "hatali commiti push": 4, "pushlanmis": 3, "uzak depoya gonderdim": 3},
+      "examples": ["hatalı commiti push ettim nasıl geri alırım", "ortak dala gönderdiğim commiti geri almak", "git revert ne zaman kullanılır"],
+      "transcript": "Commit push edildiyse geçmişi yeniden yazma. Takım arkadaşların o geçmişi çoktan çekmiş olabilir. Bunun yerine git revert kullan: hatalı commiti tersine çeviren yeni bir commit oluşturur. Sonra normal şekilde push et. Kimsenin deposu bozulmaz."
+    },
+    {
+      "id": "FORCE_PUSH_01",
+      "title": "Force push felaketi",
+      "category": "paylasilan-gecmis",
+      "command": "git reflog   # eski kopyası olan bilgisayarda\ngit push --force-with-lease",
+      "keywords": {"force push": 5, "push --force": 5, "push -f": 5, "zorla push": 4, "force-with-lease": 5, "ezildi": 3, "uzerine yazdi": 3, "commitleri ezdi": 4},
+      "examples": ["arkadaşım force push yaptı commitlerim gitti", "push --force ile uzak dalı ezdim", "force with lease farkı nedir"],
+      "transcript": "Force push uzak dalı ezdiyse, kayıp commitler eski kopyası olan herhangi bir bilgisayarda hâlâ duruyor. O makinede reflog ile commiti bul ve tekrar push et. Bundan sonra düz force yerine force with lease kullan; başkasının işini ezmeden önce seni durdurur."
+    },
+    {
+      "id": "MERGE_CONFLICT_01",
+      "title": "Merge conflict çözme",
+      "category": "birlestirme",
+      "command": "git status\n# <<<<<<< ======= >>>>>>> işaretlerini düzelt\ngit add dosya\ngit commit\n# vazgeç: git merge --abort",
+      "keywords": {"conflict": 5, "cakisma": 5, "merge conflict": 6, "catisma": 4, "<<<<<<<": 5, "merge --abort": 5, "merge iptal": 4, "birlestirme hatasi": 3},
+      "examples": ["merge conflict çıktı ne yapacağım", "dosyada büyüktür küçüktür işaretleri belirdi", "birleştirmeyi iptal etmek istiyorum"],
+      "transcript": "Conflict, iki dalın aynı satırı farklı değiştirdiği anlamına gelir; panik yok. git status ile çakışan dosyaları gör, işaretler arasındaki iki sürümden doğrusunu bırak, sonra git add ve commit. Vazgeçmek istersen git merge abort ile her şey birleştirme öncesine döner."
+    },
+    {
+      "id": "REBASE_ABORT_01",
+      "title": "Yarım kalan ya da bozulan rebase",
+      "category": "birlestirme",
+      "command": "git rebase --abort\n# bittiyse: git reset --hard ORIG_HEAD",
+      "keywords": {"rebase": 5, "rebase --abort": 6, "rebase yarim": 5, "rebase bozuldu": 5, "rebase ortasinda": 5, "interactive rebase": 4, "squash": 2, "orig_head": 4},
+      "examples": ["rebase ortasında kaldım çıkamıyorum", "interactive rebase her şeyi bozdu", "rebase'i iptal edip eski haline dönmek"],
+      "transcript": "Rebase hâlâ sürüyorsa git rebase abort ile tamamen başladığın noktaya dönersin. Rebase bitti ama sonuç berbatsa, ORIG HEAD ya da reflog sana rebase öncesi commiti gösterir; reset hard ile oraya dön. Rebase'i sadece kendi, push edilmemiş dalında kullan."
+    },
+    {
+      "id": "UNSTAGE_01",
+      "title": "Yanlışlıkla stage'e eklenen dosya",
+      "category": "calisma-alani",
+      "command": "git restore --staged dosya.txt",
+      "keywords": {"git add": 3, "stage": 4, "staged": 4, "unstage": 5, "add yaptim": 4, "yanlislikla add": 5, "restore --staged": 6, "hazirlik alani": 4, "addden cikar": 4},
+      "examples": ["yanlışlıkla git add yaptım geri alabilir miyim", "dosyayı stage'den çıkarmak", "add ettiğim dosyayı commite dahil etmek istemiyorum"],
+      "transcript": "Dosyayı yanlışlıkla eklediysen endişelenme, henüz commit yok. git restore staged ve dosya adını yaz; dosya hazırlık alanından çıkar ama içindeki değişiklikler aynen kalır."
+    },
+    {
+      "id": "DISCARD_CHANGES_01",
+      "title": "Yerel değişiklikleri çöpe atma",
+      "category": "calisma-alani",
+      "command": "git restore dosya.txt\n# tümü: git restore .",
+      "keywords": {"degisiklikleri sil": 4, "degisiklikleri geri al": 4, "degisikliklerimi at": 4, "son commit haline": 4, "dosyayi eski haline": 4, "git checkout --": 4, "git restore": 3, "yerel degisiklik": 3, "kaydetmedigim degisiklik": 3},
+      "examples": ["dosyadaki değişiklikleri silip son committeki haline döndürmek", "yaptığım tüm yerel değişiklikleri çöpe atmak istiyorum", "dosyayı eski haline getir"],
+      "transcript": "Bir dosyayı son committeki haline döndürmek için git restore ve dosya adını yaz. Dikkat: bu işlem geri alınamaz, commit edilmemiş değişiklikler kalıcı olarak gider. Emin değilsen önce git stash ile kenara koy."
+    },
+    {
+      "id": "GITIGNORE_TRACKED_01",
+      "title": ".gitignore çalışmıyor",
+      "category": "calisma-alani",
+      "command": "git rm --cached -r node_modules\ngit commit -m \"izlemeyi birak\"",
+      "keywords": {"gitignore": 5, ".gitignore": 5, "ignore calismiyor": 6, "ignore etmiyor": 5, "rm --cached": 6, "izlemeyi birak": 4, "node_modules": 3, "takip ediliyor": 3},
+      "examples": [".gitignore'a ekledim ama dosya hâlâ görünüyor", "node_modules klasörü takip edilmeye devam ediyor", "gitignore çalışmıyor"],
+      "transcript": "Gitignore sadece henüz takip edilmeyen dosyaları yok sayar. Dosya daha önce commit edildiyse Git onu izlemeye devam eder. git rm cached ile dosyayı izlemeden çıkar, dosya diskte kalır. Sonra commit et."
+    },
+    {
+      "id": "SECRET_LEAK_01",
+      "title": "Commit edilen şifre ve API anahtarı",
+      "category": "guvenlik",
+      "command": "# 1) Anahtarı HEMEN iptal et / yenile\n# 2) git filter-repo --path .env --invert-paths\n# 3) .env'yi .gitignore'a ekle",
+      "keywords": {".env": 4, "api key": 5, "api anahtari": 5, "anahtar sizdi": 6, "sifre commit": 5, "sifreyi commit": 5, "parola commit": 5, "token push": 4, "secret": 4, "gizli anahtar": 5, "filter-repo": 5, "bfg": 4, "sifremi push": 5, "parola": 4, "sifre": 4},
+      "examples": [".env dosyasını commit ettim içinde API anahtarı var", "şifreyi yanlışlıkla GitHub'a gönderdim", "gizli anahtarı geçmişten silmek"],
+      "transcript": "İlk iş Git değil: anahtarı hemen iptal et ve yenisini oluştur. Push edilen bir sır, botlar tarafından dakikalar içinde bulunabilir. Ardından git filter repo ile dosyayı tüm geçmişten temizle ve gitignore'a ekle. Sadece yeni bir commitle silmek yetmez, eski commitlerde durmaya devam eder."
+    },
+    {
+      "id": "LARGE_FILE_01",
+      "title": "Çok büyük dosya yüzünden reddedilen push",
+      "category": "depo",
+      "command": "git rm --cached buyuk.zip\ngit commit --amend\ngit lfs track \"*.zip\"",
+      "keywords": {"buyuk dosya": 5, "100 mb": 5, "100mb": 5, "file too large": 5, "large file": 5, "lfs": 5, "boyut siniri": 4, "push reddedildi": 3, "dosya cok buyuk": 5},
+      "examples": ["push ederken dosya 100 MB sınırını aşıyor hatası", "büyük video dosyasını commit ettim push olmuyor", "git lfs ne işe yarar"],
+      "transcript": "GitHub yüz megabayttan büyük dosyaları kabul etmez. Dosya son committeyse rm cached ile çıkar ve amend yap. Daha eski committeyse filter repo gerekir. Büyük dosyalar için Git LFS kullan."
+    },
+    {
+      "id": "BISECT_01",
+      "title": "Hatayı getiren commiti bulma",
+      "category": "hata-ayiklama",
+      "command": "git bisect start\ngit bisect bad\ngit bisect good v1.2\n# test et, good/bad de\ngit bisect reset",
+      "keywords": {"bisect": 6, "hangi commit bozdu": 6, "hangi committe bozuldu": 6, "hangi commit": 4, "eskiden calisiyordu": 4, "hatayi getiren commit": 6, "regresyon": 4, "ne zaman bozuldu": 5},
+      "examples": ["eskiden çalışıyordu hangi commit bozdu bilmiyorum", "hatayı getiren commiti nasıl bulurum", "git bisect nasıl kullanılır"],
+      "transcript": "Eskiden çalışan bir şey bozulduysa tahmin etme, ara. git bisect start de, bozuk commiti bad, çalışan sürümü good olarak işaretle. Git ortadaki commite geçer; test et ve good ya da bad de. İkili arama sayesinde yüzlerce commit arasında birkaç adımda suçluyu bulursun."
+    },
+    {
+      "id": "NETLESTIR_01",
+      "title": "Biraz daha detay lazım",
+      "category": "netlestirme",
+      "command": "git status\ngit log --oneline -5",
+      "keywords": {},
+      "examples": [],
+      "transcript": "Nöbetçi hekim olarak doğru teşhis için biraz daha bilgi lazım. Hangi komutu çalıştırdın, ne bekliyordun, ne oldu? git status ve git log çıktısına bakıp bana daha net bir cümleyle yaz; sana doğru kurtarma klibini açayım."
+    },
+    {
+      "id": "FALLBACK_01",
+      "title": "Bu nöbetin konusu değil",
+      "category": "fallback",
+      "command": "",
+      "keywords": {},
+      "examples": [],
+      "transcript": "Bu soru nöbetçi Git hekiminin konusu değil ya da güvenli şekilde cevaplayamam. Ben sadece Git kazalarında kurtarma yolunu gösteririm: kaybolan commit, yanlış dal, çakışma, sızan anahtar gibi. Git ile ilgili bir sorun yaşıyorsan tekrar yaz."
+    },
+    {
+      "id": "LOOP_01",
+      "title": "Bekleme döngüsü",
+      "category": "loop",
+      "command": "",
+      "keywords": {},
+      "examples": [],
+      "transcript": "Reflog nöbetçi, Git hekimi geliyor. Derin bir nefes al. Git neredeyse hiçbir şeyi gerçekten unutmaz; reflog hepsini hatırlar."
+    }
+  ]
+}

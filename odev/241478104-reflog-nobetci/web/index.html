@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reflog Nöbetçi · repli-qa</title>
+  <link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="cross" aria-hidden="true"></span> Reflog Nöbetçi</div>
+    <div class="sub">repli-qa · YZM301 · 241478104</div>
+    <button id="sound" class="ghost" type="button" aria-pressed="false">🔇 Ses kapalı</button>
+  </header>
+
+  <main class="layout">
+    <section class="stage-col">
+      <div class="status" id="status" role="status">Nöbetçi hekim hazır. Git kazanı anlat.</div>
+      <div class="stage" id="stage">
+        <video id="loop" src="/clips/LOOP_01.mp4" muted loop playsinline autoplay preload="auto"></video>
+        <video id="answer" playsinline preload="auto"></video>
+      </div>
+
+      <form id="ask" class="ask" autocomplete="off">
+        <input id="query" name="query" maxlength="500"
+               placeholder="Örn: git reset --hard attım, commitlerim gitti!" aria-label="Git sorunun">
+        <button type="submit" id="send">Triyaj</button>
+      </form>
+      <div class="chips" id="chips" aria-label="Örnek sorular"></div>
+    </section>
+
+    <aside class="panel">
+      <div class="card" id="why" hidden>
+        <h2>Neden bu klip?</h2>
+        <div class="clip-title" id="clip-title"></div>
+        <div class="meta">
+          <span class="badge" id="clip-cat"></span>
+          <span class="badge layer" id="clip-layer"></span>
+          <span class="latency" id="clip-latency"></span>
+        </div>
+        <div class="conf"><div class="conf-bar" id="conf-bar"></div></div>
+        <div class="conf-label" id="conf-label"></div>
+        <p class="reason" id="clip-reason"></p>
+      </div>
+
+      <div class="card" id="cmd-card" hidden>
+        <h2>Komut</h2>
+        <pre id="clip-cmd"></pre>
+      </div>
+
+      <div class="card" id="tr-card" hidden>
+        <h2>Transkript</h2>
+        <p id="clip-transcript"></p>
+      </div>
+
+      <details class="card" id="json-card" hidden>
+        <summary>JSON sözleşmesi (router yanıtı)</summary>
+        <pre id="clip-json"></pre>
+      </details>
+
+      <div class="card">
+        <h2>Triyaj geçmişi</h2>
+        <ol id="history" class="history"></ol>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/web/app.js"></script>
+</body>
+</html>

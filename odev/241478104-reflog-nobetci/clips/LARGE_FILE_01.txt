@@ -1,0 +1,1 @@
+GitHub yüz megabayttan büyük dosyaları kabul etmez. Dosya son committeyse rm cached ile çıkar ve amend yap. Daha eski committeyse filter repo gerekir. Büyük dosyalar için Git LFS kullan.

@@ -1,0 +1,1 @@
+Gitignore sadece henüz takip edilmeyen dosyaları yok sayar. Dosya daha önce commit edildiyse Git onu izlemeye devam eder. git rm cached ile dosyayı izlemeden çıkar, dosya diskte kalır. Sonra commit et.

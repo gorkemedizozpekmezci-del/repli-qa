@@ -1,0 +1,1 @@
+Nöbetçi hekim olarak doğru teşhis için biraz daha bilgi lazım. Hangi komutu çalıştırdın, ne bekliyordun, ne oldu? git status ve git log çıktısına bakıp bana daha net bir cümleyle yaz; sana doğru kurtarma klibini açayım.

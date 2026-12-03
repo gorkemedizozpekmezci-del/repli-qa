@@ -1,0 +1,1 @@
+Commit push edildiyse geçmişi yeniden yazma. Takım arkadaşların o geçmişi çoktan çekmiş olabilir. Bunun yerine git revert kullan: hatalı commiti tersine çeviren yeni bir commit oluşturur. Sonra normal şekilde push et. Kimsenin deposu bozulmaz.

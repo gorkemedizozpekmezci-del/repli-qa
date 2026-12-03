@@ -1,0 +1,1 @@
+Önce git stash list ile hâlâ orada olup olmadığına bak. Yanlışlıkla drop ettiysen, git fsck ile erişilemeyen commitleri listele; stash aslında bir committir. Bulduğun kimliği git stash apply ile geri uygula.

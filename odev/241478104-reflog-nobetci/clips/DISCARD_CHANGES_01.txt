@@ -1,0 +1,1 @@
+Bir dosyayı son committeki haline döndürmek için git restore ve dosya adını yaz. Dikkat: bu işlem geri alınamaz, commit edilmemiş değişiklikler kalıcı olarak gider. Emin değilsen önce git stash ile kenara koy.

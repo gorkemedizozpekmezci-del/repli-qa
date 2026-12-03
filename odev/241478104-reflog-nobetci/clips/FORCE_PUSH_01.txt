@@ -1,0 +1,1 @@
+Force push uzak dalı ezdiyse, kayıp commitler eski kopyası olan herhangi bir bilgisayarda hâlâ duruyor. O makinede reflog ile commiti bul ve tekrar push et. Bundan sonra düz force yerine force with lease kullan; başkasının işini ezmeden önce seni durdurur.

@@ -1,0 +1,1 @@
+Reflog nöbetçi, Git hekimi geliyor. Derin bir nefes al. Git neredeyse hiçbir şeyi gerçekten unutmaz; reflog hepsini hatırlar.

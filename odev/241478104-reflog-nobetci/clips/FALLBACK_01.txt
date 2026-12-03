@@ -1,0 +1,1 @@
+Bu soru nöbetçi Git hekiminin konusu değil ya da güvenli şekilde cevaplayamam. Ben sadece Git kazalarında kurtarma yolunu gösteririm: kaybolan commit, yanlış dal, çakışma, sızan anahtar gibi. Git ile ilgili bir sorun yaşıyorsan tekrar yaz.

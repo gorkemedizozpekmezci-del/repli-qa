@@ -1,0 +1,1 @@
+Eskiden çalışan bir şey bozulduysa tahmin etme, ara. git bisect start de, bozuk commiti bad, çalışan sürümü good olarak işaretle. Git ortadaki commite geçer; test et ve good ya da bad de. İkili arama sayesinde yüzlerce commit arasında birkaç adımda suçluyu bulursun.

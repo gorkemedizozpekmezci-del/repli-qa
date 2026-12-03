@@ -1,0 +1,1 @@
+Dosyayı yanlışlıkla eklediysen endişelenme, henüz commit yok. git restore staged ve dosya adını yaz; dosya hazırlık alanından çıkar ama içindeki değişiklikler aynen kalır.

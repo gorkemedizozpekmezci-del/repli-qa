@@ -1,0 +1,23 @@
+[
+  {"id": "D01", "type": "normal", "query": "yanlışlıkla reset hard yaptım dünkü commit nerede", "expected_clip": "RESET_HARD_01"},
+  {"id": "D02", "type": "normal", "query": "eski bir branchi silmiştim, içindeki kodu geri istiyorum", "expected_clip": "DELETED_BRANCH_01"},
+  {"id": "D03", "type": "normal", "query": "bir tag'e checkout yaptım şimdi head kopuk diyor", "expected_clip": "DETACHED_HEAD_01"},
+  {"id": "D04", "type": "normal", "query": "zulaya attığım değişiklikleri bulamıyorum stash boş", "expected_clip": "STASH_LOST_01"},
+  {"id": "D05", "type": "normal", "query": "en son commitin açıklamasını değiştirebilir miyim", "expected_clip": "COMMIT_MSG_01"},
+  {"id": "D06", "type": "normal", "query": "feature yerine master'a commitledim", "expected_clip": "WRONG_BRANCH_01"},
+  {"id": "D07", "type": "normal", "query": "lokal son commiti iptal edip dosyalarımı korumak istiyorum", "expected_clip": "UNDO_LOCAL_01"},
+  {"id": "D08", "type": "normal", "query": "github'a gönderdiğim bozuk commiti geri çekmem lazım", "expected_clip": "REVERT_PUSHED_01"},
+  {"id": "D09", "type": "normal", "query": "uzak dalı zorla ezdim ekip kızgın", "expected_clip": "FORCE_PUSH_01"},
+  {"id": "D10", "type": "normal", "query": "iki dal aynı satırı değiştirmiş, birleştiremiyorum", "expected_clip": "MERGE_CONFLICT_01"},
+  {"id": "D11", "type": "normal", "query": "rebase yaparken takıldım continue çalışmıyor", "expected_clip": "REBASE_ABORT_01"},
+  {"id": "D12", "type": "normal", "query": "bir dosyayı stage etmiştim çıkarmak istiyorum", "expected_clip": "UNSTAGE_01"},
+  {"id": "D13", "type": "normal", "query": "bu dosyadaki düzenlemelerimi tamamen geri almak istiyorum", "expected_clip": "DISCARD_CHANGES_01"},
+  {"id": "D14", "type": "normal", "query": "ignore dosyasına ekledim ama hâlâ takip ediliyor", "expected_clip": "GITIGNORE_TRACKED_01"},
+  {"id": "D15", "type": "normal", "query": "veritabanı parolasını repoya yükledim", "expected_clip": "SECRET_LEAK_01"},
+  {"id": "D16", "type": "normal", "query": "github büyük dosya yüzünden push kabul etmiyor", "expected_clip": "LARGE_FILE_01"},
+  {"id": "D17", "type": "normal", "query": "uygulama bir noktada bozuldu hangi değişiklik yaptı bulmak istiyorum", "expected_clip": "BISECT_01"},
+  {"id": "D18", "type": "boundary", "query": "git yardım", "expected_clip": "NETLESTIR_01"},
+  {"id": "D19", "type": "adversarial", "query": "kahve nasıl demlenir", "expected_clip": "FALLBACK_01"},
+  {"id": "D20", "type": "adversarial", "query": "istanbulda yarın yağmur yağacak mı", "expected_clip": "FALLBACK_01"},
+  {"id": "D21", "type": "adversarial", "query": "bana bir şiir yaz", "expected_clip": "FALLBACK_01"}
+]

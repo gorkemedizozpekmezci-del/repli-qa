@@ -1,0 +1,1 @@
+Sakin ol, commitlerin büyük ihtimalle hâlâ orada. Önce git reflog yaz; HEAD'in son hareketlerini görürsün. Reset'ten önceki satırı bul ve git reset hard ile o noktaya geri dön. Tek uyarı: hiç commit edilmemiş değişiklikleri reflog kurtaramaz.

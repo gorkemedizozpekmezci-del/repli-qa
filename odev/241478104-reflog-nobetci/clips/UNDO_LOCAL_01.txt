@@ -1,0 +1,1 @@
+Son commit henüz sadece senin bilgisayarındaysa, git reset soft HEAD tilde bir yaz. Commit geri alınır ama değişikliklerin silinmez, hazırlık alanında seni bekler. Düzelt, sonra yeniden commit et.

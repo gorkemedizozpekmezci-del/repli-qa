@@ -1,0 +1,1 @@
+Conflict, iki dalın aynı satırı farklı değiştirdiği anlamına gelir; panik yok. git status ile çakışan dosyaları gör, işaretler arasındaki iki sürümden doğrusunu bırak, sonra git add ve commit. Vazgeçmek istersen git merge abort ile her şey birleştirme öncesine döner.

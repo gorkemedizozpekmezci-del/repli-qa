@@ -1,0 +1,1 @@
+Detached HEAD, herhangi bir dalda olmadığın anlamına gelir. Burada attığın commitler başka bir dala geçince sahipsiz kalır. Hemen git switch eksi c ile yeni bir dal oluştur; commitlerin artık o dalda güvende.
